@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOps Final Lab</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f6f8fb;
+      --panel: #ffffff;
+      --text: #172033;
+      --muted: #5d6b82;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --border: #d9e1ec;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    main {
+      width: min(960px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0;
+    }
+
+    .hero {
+      padding: 40px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(23, 32, 51, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #e6fffb;
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .card {
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 720px) {
+      main {
+        padding: 28px 0;
+      }
+
+      .hero {
+        padding: 28px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1>DevOps Final Lab</h1>
+      <p class="subtitle">
+        This static web application is served by Nginx inside a Docker container
+        and built through an Azure DevOps YAML pipeline.
+      </p>
+      <div class="status" aria-label="Application status">
+        <span class="status-dot"></span>
+        Application running successfully
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Project highlights">
+      <article class="card">
+        <h2>HTML Web App</h2>
+        <p>A lightweight static page used as the application source code.</p>
+      </article>
+      <article class="card">
+        <h2>Docker + Nginx</h2>
+        <p>The Docker image uses Nginx to serve the web app on port 80.</p>
+      </article>
+      <article class="card">
+        <h2>Azure DevOps</h2>
+        <p>The pipeline checks out the repository and builds the Docker image.</p>
+      </article>
+    </section>
+
+    <footer>
+      University DevOps Assignment - Docker and Azure DevOps CI/CD
+    </footer>
+  </main>
+</body>
+</html>

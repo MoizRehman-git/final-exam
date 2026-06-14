@@ -1,0 +1,19 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  imageName: devops-lab-image
+
+steps:
+  - checkout: self
+    displayName: Checkout source code
+
+  - script: |
+      docker build -t $(imageName):$(Build.BuildId) .
+      docker images
+    displayName: Build Docker image
